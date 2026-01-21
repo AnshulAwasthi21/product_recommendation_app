@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<title>Capstone Project | Anshul Awasthi</title>
+
+<body style="background-color: #f8f9fa;">
+
+  <div class="container mt-5 p-4 bg-white rounded shadow-sm">
+    <h1 class="text-center text-primary mb-4">Sentiment-Based Product Recommendation System</h1>
+
+    <form class="row g-3 justify-content-center" method="POST" action="/recommend">
+      <div class="col-md-6">
+        <label for="User Name" class="form-label">Enter Username</label>
+        <div class="input-group">
+          <span class="input-group-text">👤</span>
+          <input type="text" class="form-control" id="User Name" name="User Name" placeholder="e.g. rebecca">
+        </div>
+      </div>
+      <div class="col-auto mt-4">
+        <button type="submit" value="recommend" class="btn btn-success px-4">Submit</button>
+      </div>
+    </form>
+
+    <hr class="my-4">
+
+    <div class="text-center">
+      <span class="text-muted">Try one of these test users:</span><br>
+      <kbd>rebecca</kbd> &nbsp; <kbd>joshua</kbd> &nbsp; <kbd>samantha</kbd> &nbsp;<kbd>dorothy w</kbd>
+    </div>
+
+    {% if text %}
+    <div class="alert alert-info mt-4" role="alert">
+      {{ text }}
+    </div>
+    {% endif %}
+
+    {% if row_data %}
+    <div class="table-responsive mt-3">
+      <table class="table table-bordered table-hover text-center align-middle">
+        <thead class="table-light">
+          <tr>
+            {% for col in column_names %}
+            <th>{{ col }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in row_data %}
+          <tr>
+            {% for col, row_ in zip(column_names, row) %}
+            <td>{{ row_ }}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+data/
+recomapp/
+*.png
+Anshul_Awasthi_Sentiment_Based_Product_Recommendation_System.ipynb
+nltk_package_download.py
+heroku_url.txt
